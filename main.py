@@ -1,6 +1,7 @@
 import pygame
 from constants import *
 from logger import log_state
+from player import Player
 
 def main():
     print(f"Starting Asteroids with pygame version: {pygame.version.ver}")
@@ -12,6 +13,7 @@ def main():
     #tracking in game time
     clock = pygame.time.Clock()
     dt = 0.0
+    player_ship = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2,)
 
     while True:
         log_state()
@@ -20,10 +22,11 @@ def main():
                 return
         
         screen.fill("black")
-
+        player_ship.draw(screen)
         #Frame Rate 
         dt = clock.tick(60) / 1000
         
+        player_ship.update(dt)
         #needs to be at the bottom
         pygame.display.flip()
 
